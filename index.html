@@ -16,23 +16,13 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 .subtitle{margin-top:10px;font-size:1.3em;font-weight:bold;color:#d4a121}
 
 .rules-btn {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    background: #2d5016;
-    border: 2px solid #d4a121;
-    color: #fff;
-    font-weight: bold;
-    border-radius: 10px;
-    cursor: pointer;
-    margin-bottom: 20px;
-    font-size: 1.1em;
-    text-align: center;
-    transition: background 0.3s;
+    display: block; width: 100%; padding: 12px;
+    background: #2d5016; border: 2px solid #d4a121;
+    color: #fff; font-weight: bold; border-radius: 10px;
+    cursor: pointer; margin-bottom: 20px; font-size: 1.1em;
+    text-align: center; transition: background 0.3s;
 }
-.rules-btn:hover {
-    background: #3d6b1f;
-}
+.rules-btn:hover { background: #3d6b1f; }
 
 .info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px}
 .info-card{background:#102810;border:2px solid #d4a121;border-radius:12px;padding:20px;text-align:center}
@@ -76,138 +66,60 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 .penalty-indicator{background:#FF4500;color:#fff;padding:2px 8px;border-radius:10px;font-size:0.75em;margin-left:5px}
 
 .admin-panel {
-    position: fixed;
-    bottom: 10px;
-    right: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    z-index: 999;
+    position: fixed; bottom: 10px; right: 10px;
+    display: flex; flex-direction: column; gap: 5px; z-index: 999;
 }
 .admin-btn {
-    width: auto;
-    padding: 8px 15px;
+    width: auto; padding: 8px 15px;
     background: rgba(13,27,13,0.3);
     border: 1px solid rgba(212,161,33,0.1);
-    opacity: 0.15;
-    font-size: 0.7em;
-    transition: opacity 0.3s;
-    cursor: pointer;
-    color: #fff;
-    border-radius: 5px;
+    opacity: 0.15; font-size: 0.7em;
+    transition: opacity 0.3s; cursor: pointer;
+    color: #fff; border-radius: 5px;
 }
-.admin-btn:hover {
-    opacity: 1;
-    background: #d4a121;
-    color: #000;
-}
-.etapa-selector {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin: 20px 0;
-}
-.etapa-btn {
-    background: #1a3d1a;
-    border: 1px solid #d4a121;
-    color: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-}
-.etapa-btn.ativa {
-    background: #d4a121;
-    color: #000;
-}
-.foto-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
-    background: rgba(255,255,255,0.05);
-    padding: 15px;
-    border-radius: 8px;
-    flex-wrap: wrap;
-}
-.foto-info {
-    min-width: 150px;
-    font-weight: bold;
-    color: #d4a121;
-}
-.foto-preview {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #d4a121;
-}
-.foto-input {
-    flex: 1;
-    min-width: 200px;
-    padding: 10px;
-    background: #1a3d1a;
-    border: 1px solid #2d5016;
-    color: #fff;
-    border-radius: 5px;
-}
-.penalty-modal-content {
-    max-width: 550px;
-}
-.penalized-player-item {
-    background: rgba(255, 69, 0, 0.15);
-    border: 1px solid #FF4500;
-    border-radius: 8px;
-    padding: 10px 15px;
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.penalty-warning-modal {
-    max-width: 480px;
-    border-color: #FF4500 !important;
-}
-.penalty-warning-text {
-    background: rgba(255,69,0,0.15);
-    border: 1px solid #FF4500;
-    border-radius: 8px;
-    padding: 15px;
-    margin: 15px 0;
-}
-.aviso-datas {
-    background: #1a3d1a;
-    border-radius: 8px;
-    padding: 10px;
-    margin-top: 10px;
-    text-align: center;
-}
-.aviso-datas strong {
-    color: #d4a121;
-}
+.admin-btn:hover { opacity: 1; background: #d4a121; color: #000; }
+.etapa-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+.etapa-btn { background: #1a3d1a; border: 1px solid #d4a121; color: #fff; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.etapa-btn.ativa { background: #d4a121; color: #000; }
+.foto-item { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; flex-wrap: wrap; }
+.foto-info { min-width: 150px; font-weight: bold; color: #d4a121; }
+.foto-preview { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #d4a121; }
+.foto-input { flex: 1; min-width: 200px; padding: 10px; background: #1a3d1a; border: 1px solid #2d5016; color: #fff; border-radius: 5px; }
+.penalty-modal-content { max-width: 550px; }
+.penalized-player-item { background: rgba(255, 69, 0, 0.15); border: 1px solid #FF4500; border-radius: 8px; padding: 10px 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.penalty-warning-modal { max-width: 480px; border-color: #FF4500 !important; }
+.penalty-warning-text { background: rgba(255,69,0,0.15); border: 1px solid #FF4500; border-radius: 8px; padding: 15px; margin: 15px 0; }
+.aviso-datas { background: #1a3d1a; border-radius: 8px; padding: 10px; margin-top: 10px; text-align: center; }
+.aviso-datas strong { color: #d4a121; }
 
-.rules-content {
-    line-height: 1.6;
+.rules-content { line-height: 1.6; font-size: 0.95em; }
+.rules-content h3 { color: #d4a121; margin-top: 20px; margin-bottom: 8px; font-size: 1.1em; border-bottom: 1px solid rgba(212,161,33,0.3); padding-bottom: 5px; }
+.rules-content ul { list-style-type: disc; padding-left: 20px; margin-bottom: 15px; }
+.rules-content li { margin-bottom: 8px; }
+.rules-content p { margin-bottom: 10px; }
+.rules-content .highlight { color: #d4a121; font-weight: bold; }
+
+/* Tabelas dentro do modal de regras */
+.rules-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 20px 0;
     font-size: 0.95em;
 }
-.rules-content h3 {
-    color: #d4a121;
-    margin-top: 15px;
-    margin-bottom: 5px;
-    font-size: 1.1em;
+.rules-table th, .rules-table td {
+    border: 1px solid #d4a121;
+    padding: 8px 12px;
+    text-align: center;
 }
-.rules-content ul {
-    list-style-type: disc;
-    padding-left: 20px;
-    margin-bottom: 15px;
+.rules-table th {
+    background: #d4a121;
+    color: #000;
+    font-weight: bold;
 }
-.rules-content li {
-    margin-bottom: 8px;
+.rules-table tr:nth-child(even) td {
+    background: rgba(212,161,33,0.08);
 }
-.rules-content p {
-    margin-bottom: 10px;
-}
-.rules-content .highlight {
+.rules-table td:first-child {
     color: #d4a121;
     font-weight: bold;
 }
@@ -216,6 +128,8 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 .info-cards{grid-template-columns:1fr}
 .foto-item{flex-direction:column;align-items:flex-start}
 .foto-input{width:100%}
+.rules-table{font-size:0.85em}
+.rules-table th, .rules-table td{padding:6px 8px}
 }
 </style>
 </head>
@@ -258,7 +172,7 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 <div class="section">
 <h3>⏳ LISTA DE ESPERA</h3>
 <p style="opacity:0.8;margin-bottom:15px;font-size:0.9em">
-🔸 Membros têm prioridade sobre convidados • Ordem de chegada dentro de cada categoria
+🔸 Ordem de chegada • Elegibilidade conforme regulamento da última etapa
 </p>
 <ul id="waitlistList" class="player-list">
 <li class="loading">Carregando dados...</li>
@@ -293,7 +207,7 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 </div>
 </div>
 
-<!-- Modal Confirmar Presença -->
+<!-- Modal Confirmar Presença (CONVIDADO OCULTO) -->
 <div class="modal" id="modal">
 <div class="modal-content">
 <h2>✅ Confirmar Presença</h2>
@@ -301,7 +215,8 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 <label>👤 Selecione seu nome</label>
 <select id="playerName"></select>
 </div>
-<div class="form-group">
+<!-- Checkbox de convidado OCULTO e IGNORADO -->
+<div class="form-group" style="display:none">
 <input type="checkbox" id="isGuest"> 🧑‍🤝‍🧑 Sou convidado de um membro
 </div>
 <div class="form-group" id="guestNameGroup" style="display:none">
@@ -345,7 +260,7 @@ Sua inscrição foi colocada automaticamente no <strong>último lugar da lista d
 • Confirme presença somente se for com CERTEZA<br>
 • Cancelamentos devem ser feitos pelo WhatsApp<br>
 • Após 20 confirmações, novos jogadores vão para lista de espera<br>
-• Membros têm prioridade sobre convidados na lista de espera
+• Consulte o botão "REGRAS DA ÚLTIMA ETAPA" para detalhes completos
 </p>
 <div class="modal-buttons">
 <button class="modal-btn confirm" id="btnEntendi" style="width:100%">👍 Entendi!</button>
@@ -397,25 +312,77 @@ Sua inscrição foi colocada automaticamente no <strong>último lugar da lista d
 </div>
 </div>
 
-<!-- Modal Regras da Última Etapa (ATUALIZADO) -->
+<!-- Modal Regras da Última Etapa (COMPLETO) -->
 <div class="modal" id="modalRegrasUltimaEtapa">
-<div class="modal-content" style="max-width: 700px;">
+<div class="modal-content" style="max-width: 800px;">
 <h2 style="text-align:center;">🏆 REGRAS DA ÚLTIMA ETAPA</h2>
 <div class="rules-content">
-    <h3>📋 LISTA DA ÚLTIMA ETAPA</h3>
-    <p>A lista da última etapa será preenchida automaticamente com os <strong>20 melhores do ano</strong>. Caso o jogador que tiver entre os 20 melhores colocados não puder participar, deve informar no grupo a sua ausência, para que a lista de espera seja preenchida.</p>
-    
-    <h3>⚠️ AUSÊNCIA NO G10</h3>
-    <p>Caso algum jogador do <strong>G10</strong> (os 10 melhores classificados) não possa comparecer à última etapa, ele deverá comunicar sua ausência ao grupo. Nessa situação, a vaga será ocupada pelo jogador com a pontuação subsequente no ranking. Se o jogador que assumiu a vaga já tiver confirmado sua presença na etapa final, ele <strong>não precisará realizar o buy-in no valor de R$100,00</strong>. Essa regra permite que a etapa final seja composta pelos melhores ranqueados dentro do G10.</p>
-    
-    <h3>✅ ELEGIBILIDADE</h3>
-    <p>Para ser elegível à participação da <strong>ÚLTIMA ETAPA</strong>, o jogador deverá ter comparecido no mínimo <strong>5 vezes</strong> durante a temporada. Caso não seja preenchida a lista final da última etapa, os jogadores que confirmaram a presença e são elegíveis jogarão a última etapa conforme a colocação do ranking.</p>
-    
-    <h3>🚫 BÔNUS</h3>
+
+    <h3>📋 LISTA OFICIAL DA ÚLTIMA ETAPA</h3>
+    <p>A lista da última etapa será preenchida automaticamente com os <span class="highlight">20 melhores do ano</span>. Caso o jogador que tiver entre os 20 melhores colocados não puder participar, deve informar no grupo a sua ausência, para que a lista de espera seja preenchida.</p>
+    <p>Caso algum jogador do <span class="highlight">G10</span> (os 10 melhores classificados) não possa comparecer à última etapa, ele deverá comunicar sua ausência ao grupo. Nessa situação, a vaga será ocupada pelo jogador com a pontuação subsequente no ranking. Se o jogador que assumiu a vaga já tiver confirmado sua presença na etapa final, ele <strong>não precisará realizar o buy-in no valor de R$100,00</strong>. Essa regra permite que a etapa final seja composta pelos melhores ranqueados dentro do G10.</p>
+    <p>Para ser elegível à participação da <strong>ÚLTIMA ETAPA</strong>, o jogador deverá ter comparecido no mínimo <span class="highlight">5 vezes</span> durante a temporada. Caso não seja preenchida a lista final da última etapa, os jogadores que confirmaram a presença e são elegíveis jogarão a última etapa conforme a colocação do ranking.</p>
     <p>Na última etapa <strong>não teremos</strong> o bônus de pontualidade, melhor mão, e nem o giro da roleta.</p>
-    
+    <p>Caso não tenhamos os 20 elegíveis para a lista da última etapa, as mesas serão formadas pelos jogadores que confirmarem presença. Fica a critério da organização realizar o balanceamento das mesas.</p>
+
+    <h3>🏆 PREMIAÇÃO E BUY-IN</h3>
+    <p>Os <span class="highlight">10 jogadores</span> que tiverem o maior número de pontuação no fim da temporada terão o <span class="highlight">buy-in free</span> na última etapa com os adicionais de fichas conforme tabela abaixo. A última etapa da temporada será realizada no dia <strong>10/12/2026</strong>.</p>
+    <p>A última etapa será especial, com o valor que foi D de cada etapa, totalizando um <span class="highlight">pote garantido de mais de R$ 2.000,00</span>.</p>
+    <p>O buy-in da última etapa é de <strong>R$ 100,00</strong> com rebuys ilimitados de <strong>R$ 30,00</strong> até o fim do 10º nível e <strong>ADDON de R$ 50,00</strong> para quem desejar.</p>
+    <p>Os 10 primeiros do ranking irão ganhar como premiação o <strong>BUYIN da ÚLTIMA ETAPA</strong> com os adicionais de fichas conforme tabela abaixo. O torneio com o POTE ACUMULADO do ano é <span class="highlight">FREEROLL</span> para os 10 melhores do ano.</p>
+    <p>Os 10 primeiros colocados pagarão somente o valor de <strong>R$ 30,00 da janta</strong> e <strong>R$ 20,00 da taxa de limpeza</strong>, que será obrigatório.</p>
+    <p>O limite de jogadores para a <strong>ÚLTIMA ETAPA</strong> é <span class="highlight">20 jogadores</span> e serão premiados os <strong>7 primeiros colocados</strong>, conforme a tabela de % do pote arrecadado e FICHA NO PANO.</p>
+
     <h3>🪑 FORMAÇÃO DAS MESAS</h3>
-    <p>Caso não tenhamos os 20 elegíveis para a lista da última etapa, as mesas serão formadas pelos jogadores que confirmarem presença.</p>
+    <p>As mesas da última etapa serão dispostas da seguinte maneira: os jogadores serão alocados em duas mesas (<strong>Mesa PRETA</strong> e <strong>Mesa AMARELA</strong>) com base em sua classificação atual, seguindo a ordem de alternância:</p>
+    <ul>
+        <li><strong>Mesa PRETA:</strong> 1º, 4º, 5º, 8º, 9º, 12º, 13º, 16º, 17º e 20º lugares.</li>
+        <li><strong>Mesa AMARELA:</strong> 2º, 3º, 6º, 7º, 10º, 11º, 14º, 15º, 18º e 19º lugares.</li>
+    </ul>
+    <p style="font-size:0.9em; opacity:0.85;"><em>Nota: Esta lógica assegura que o 1º e o 2º colocados, bem como o 3º e o 4º, não iniciem na mesma mesa, equilibrando o nível de dificuldade desde o início da rodada.</em></p>
+
+    <h3>🎲 SORTEIO ALEATÓRIO DE ASSENTOS</h3>
+    <p>Embora a composição da mesa seja definida pelo ranking, a posição física (o assento) de cada jogador dentro de sua respectiva mesa será determinada de forma aleatória:</p>
+    <ul>
+        <li>Após a definição de quais 10 jogadores compõem a <strong>Mesa PRETA</strong>, será realizado um sorteio para definir quem ocupará os assentos de <strong>1 a 10</strong> pelo computador.</li>
+        <li>O mesmo procedimento será aplicado simultaneamente para a <strong>Mesa AMARELA</strong>.</li>
+    </ul>
+
+    <h3>🪙 FICHAS INICIAIS (RANKING)</h3>
+    <table class="rules-table">
+        <thead>
+            <tr><th>Colocação</th><th>Fichas Iniciais</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1º Colocado</td><td>75.000</td></tr>
+            <tr><td>2º Colocado</td><td>60.000</td></tr>
+            <tr><td>3º Colocado</td><td>50.000</td></tr>
+            <tr><td>4º Colocado</td><td>45.000</td></tr>
+            <tr><td>5º Colocado</td><td>40.000</td></tr>
+            <tr><td>6º Colocado</td><td>35.000</td></tr>
+            <tr><td>7º Colocado</td><td>33.000</td></tr>
+            <tr><td>8º Colocado</td><td>30.000</td></tr>
+            <tr><td>9º Colocado</td><td>30.000</td></tr>
+            <tr><td>10º Colocado</td><td>30.000</td></tr>
+        </tbody>
+    </table>
+
+    <h3>💰 PREMIAÇÃO (% DO POTE)</h3>
+    <table class="rules-table">
+        <thead>
+            <tr><th>Colocação</th><th>% do Pote</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1º Colocado</td><td>35%</td></tr>
+            <tr><td>2º Colocado</td><td>25%</td></tr>
+            <tr><td>3º Colocado</td><td>15%</td></tr>
+            <tr><td>4º Colocado</td><td>10%</td></tr>
+            <tr><td>5º Colocado</td><td>5%</td></tr>
+            <tr><td>6º Colocado</td><td>5%</td></tr>
+            <tr><td>7º Colocado</td><td>5%</td></tr>
+        </tbody>
+    </table>
+
 </div>
 <div class="modal-buttons">
 <button class="modal-btn confirm" id="btnFecharRegrasUltimaEtapa" style="width:100%;">Fechar</button>
@@ -653,74 +620,53 @@ btnConfirmar.onclick = () => {
 document.getElementById('btnCancelar').onclick = () => {
     document.getElementById('modal').classList.remove('active');
     document.getElementById('playerName').value = '';
-    document.getElementById('isGuest').checked = false;
-    document.getElementById('guestNameGroup').style.display = 'none';
-    document.getElementById('guestName').value = '';
-};
-
-document.getElementById('isGuest').onchange = e => {
-    document.getElementById('guestNameGroup').style.display = e.target.checked ? 'block' : 'none';
 };
 
 document.getElementById('btnConfirmarModal').onclick = async () => {
     const nome = document.getElementById('playerName').value;
     if (!nome) return alert('Selecione seu nome!');
     
-    const isGuestChecked = document.getElementById('isGuest').checked;
+    // CONVIDADO FORÇADO A FALSE - IGNORADO COMPLETAMENTE
+    const isGuestChecked = false;
     
-    if (!isGuestChecked) {
-        const jaInscrito = [...confirmados, ...listaEspera].some(p => !p.isGuest && p.nome === nome);
-        if (jaInscrito) {
-            return alert('Você já está inscrito!');
-        }
+    const jaInscrito = [...confirmados, ...listaEspera].some(p => !p.isGuest && p.nome === nome);
+    if (jaInscrito) {
+        return alert('Você já está inscrito!');
     }
     
     const agora = new Date().toISOString();
-    const penalizado = !isGuestChecked && isJogadorPenalizado(nome);
+    const penalizado = isJogadorPenalizado(nome);
     
     try {
-        if (!isGuestChecked) {
-            const snapshot = await get(ref(db, 'confirmados'));
-            const totalAtual = snapshot.exists() ? snapshot.size : 0;
-            const fotoJogador = getFotoJogador(nome);
-            
-            if (totalAtual < LIMITE_VAGAS && !penalizado) {
-                await push(ref(db, 'confirmados'), { 
-                    nome, isGuest: false, data: agora, timestamp: Date.now(),
-                    foto: fotoJogador, etapa: config.etapa
-                });
-                alert('✅ Presença confirmada! Você está na lista de confirmados.');
-            } else {
-                const tsInscricao = penalizado ? Date.now() + (1000 * 60 * 60 * 24 * 365) : Date.now();
-                await push(ref(db, 'listaEspera'), { 
-                    nome, isGuest: false, data: agora, timestamp: tsInscricao,
-                    foto: fotoJogador, etapa: config.etapa, penalizado: penalizado
-                });
-                
-                if (penalizado) {
-                    document.getElementById('modal').classList.remove('active');
-                    document.getElementById('penaltyPlayerName').textContent = nome;
-                    document.getElementById('modalAvisoPenalidade').classList.add('active');
-                    return;
-                } else {
-                    alert('⏳ Você foi adicionado à LISTA DE ESPERA.');
-                }
-            }
-        } else {
-            const gNome = document.getElementById('guestName').value.trim();
-            if (!gNome) return alert('Digite o nome do convidado!');
-            await push(ref(db, 'listaEspera'), { 
-                nome: gNome, isGuest: true, guestOf: nome, data: agora,
-                timestamp: Date.now(), etapa: config.etapa, foto: FOTO_PADRAO
+        const snapshot = await get(ref(db, 'confirmados'));
+        const totalAtual = snapshot.exists() ? snapshot.size : 0;
+        const fotoJogador = getFotoJogador(nome);
+        
+        if (totalAtual < LIMITE_VAGAS && !penalizado) {
+            await push(ref(db, 'confirmados'), { 
+                nome, isGuest: false, data: agora, timestamp: Date.now(),
+                foto: fotoJogador, etapa: config.etapa
             });
-            alert('✅ Convidado adicionado à lista de espera!');
+            alert('✅ Presença confirmada! Você está na lista de confirmados.');
+        } else {
+            const tsInscricao = penalizado ? Date.now() + (1000 * 60 * 60 * 24 * 365) : Date.now();
+            await push(ref(db, 'listaEspera'), { 
+                nome, isGuest: false, data: agora, timestamp: tsInscricao,
+                foto: fotoJogador, etapa: config.etapa, penalizado: penalizado
+            });
+            
+            if (penalizado) {
+                document.getElementById('modal').classList.remove('active');
+                document.getElementById('penaltyPlayerName').textContent = nome;
+                document.getElementById('modalAvisoPenalidade').classList.add('active');
+                return;
+            } else {
+                alert('⏳ Você foi adicionado à LISTA DE ESPERA.');
+            }
         }
         
         document.getElementById('modal').classList.remove('active');
         document.getElementById('playerName').value = '';
-        document.getElementById('isGuest').checked = false;
-        document.getElementById('guestNameGroup').style.display = 'none';
-        document.getElementById('guestName').value = '';
         
     } catch (e) { 
         alert('Erro ao confirmar: ' + e.message); 
@@ -749,8 +695,7 @@ function atualizar() {
     confirmedList.innerHTML = confirmadosOrdenados.length ? '' : '<li class="empty-state">Nenhuma confirmação</li>';
     confirmadosOrdenados.forEach((p, i) => {
         const btnRemover = modoAdmin ? `<button class="remove-btn" onclick="removerJogador('${p.id}',false)">❌</button>` : '';
-        const badge = p.isGuest ? '<span class="player-badge guest">CONVIDADO</span>' : '<span class="player-badge member">MEMBRO</span>';
-        const guestInfo = p.isGuest && p.guestOf ? ` <small>(Convidado de ${p.guestOf})</small>` : '';
+        const badge = '<span class="player-badge member">MEMBRO</span>';
         const foto = p.foto || getFotoJogador(p.nome) || FOTO_PADRAO;
         
         confirmedList.innerHTML += `<li class="player-item">
@@ -758,7 +703,7 @@ function atualizar() {
                 <img class="player-avatar" src="${foto}" onerror="this.src='${FOTO_PADRAO}'">
                 <div class="player-number">${i+1}º</div>
                 <div class="player-details">
-                    <strong>${p.nome}${guestInfo}</strong>
+                    <strong>${p.nome}</strong>
                     <small>🕒 ${new Date(p.data).toLocaleString('pt-BR')}</small>
                 </div>
             </div>
@@ -767,29 +712,26 @@ function atualizar() {
     });
 
     const membrosEspera = listaEspera.filter(p => !p.isGuest && !p.penalizado).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-    const convidadosEspera = listaEspera.filter(p => p.isGuest).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
     const penalizadosEspera = listaEspera.filter(p => p.penalizado).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-    const listaEsperaOrdenada = [...membrosEspera, ...convidadosEspera, ...penalizadosEspera];
+    const listaEsperaOrdenada = [...membrosEspera, ...penalizadosEspera];
 
     waitlistList.innerHTML = listaEsperaOrdenada.length ? '' : '<li class="empty-state">Lista vazia</li>';
     listaEsperaOrdenada.forEach((p, i) => {
         const btnRemover = modoAdmin ? `<button class="remove-btn" onclick="removerJogador('${p.id}',true)">❌</button>` : '';
         const btnPromover = modoAdmin && confirmados.length < LIMITE_VAGAS ? 
             `<button class="remove-btn" style="background:#4CAF50" onclick="promoverJogadorManual('${p.id}')">↗️ PROMOVER</button>` : '';
-        const guestInfo = p.isGuest && p.guestOf ? ` (Convidado de ${p.guestOf})` : '';
-        const badge = p.isGuest ? '<span class="player-badge guest">CONVIDADO</span>' : 
-                      p.penalizado ? '<span class="player-badge penalized">MEMBRO</span>' :
+        const badge = p.penalizado ? '<span class="player-badge penalized">MEMBRO</span>' :
                       '<span class="player-badge wait">MEMBRO</span>';
-        const prioridade = !p.isGuest && !p.penalizado && i < membrosEspera.length ? '<span class="priority-indicator">PRIORIDADE</span>' : '';
+        const prioridade = !p.penalizado && i < membrosEspera.length ? '<span class="priority-indicator">PRIORIDADE</span>' : '';
         const penalizadoTag = p.penalizado ? '<span class="penalty-indicator">⚠️ PENALIZADO</span>' : '';
-        const foto = p.foto || (!p.isGuest ? getFotoJogador(p.nome) : FOTO_PADRAO);
+        const foto = p.foto || getFotoJogador(p.nome);
         
         waitlistList.innerHTML += `<li class="player-item">
             <div class="player-info">
                 <img class="player-avatar" src="${foto}" onerror="this.src='${FOTO_PADRAO}'">
                 <div class="player-number">${i+1}º</div>
                 <div class="player-details">
-                    <strong>${p.nome}${guestInfo}</strong>
+                    <strong>${p.nome}</strong>
                     <small>🕒 ${new Date(p.data).toLocaleString('pt-BR')}</small>
                 </div>
             </div>
@@ -870,11 +812,10 @@ window.promoverJogadorManual = async (id) => {
         
         await push(ref(db, 'confirmados'), {
             nome: jogador.nome,
-            isGuest: jogador.isGuest,
-            guestOf: jogador.guestOf || null,
+            isGuest: false,
             data: jogador.data,
             timestamp: jogador.timestamp,
-            foto: jogador.foto || (!jogador.isGuest ? getFotoJogador(jogador.nome) : FOTO_PADRAO),
+            foto: jogador.foto || getFotoJogador(jogador.nome),
             promovido: true,
             promocaoManual: true,
             dataPromocao: new Date().toISOString(),
@@ -1101,14 +1042,12 @@ document.getElementById('btnExportar').onclick = () => {
     });
     
     const membrosEspera = listaEspera.filter(p => !p.isGuest && !p.penalizado).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-    const convidadosEspera = listaEspera.filter(p => p.isGuest).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
     const penalizadosEspera = listaEspera.filter(p => p.penalizado).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-    const listaEsperaOrdenada = [...membrosEspera, ...convidadosEspera, ...penalizadosEspera];
+    const listaEsperaOrdenada = [...membrosEspera, ...penalizadosEspera];
     
     listaEsperaOrdenada.forEach((p, i) => {
-        const tipo = p.isGuest ? 'CONVIDADO' : p.penalizado ? 'ESPERA-PENALIZADO' : 'ESPERA';
-        const nome = p.isGuest && p.guestOf ? `${p.nome} (Convidado de ${p.guestOf})` : p.nome;
-        csv += `${i+1},${nome},${tipo},${new Date(p.data).toLocaleString('pt-BR')}\n`;
+        const tipo = p.penalizado ? 'ESPERA-PENALIZADO' : 'ESPERA';
+        csv += `${i+1},${p.nome},${tipo},${new Date(p.data).toLocaleString('pt-BR')}\n`;
     });
     
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
