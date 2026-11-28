@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Confirmação de Presença - Poker de Quinta</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@300;400;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -16,16 +15,25 @@ header{text-align:center;background:#102810;border:2px solid #d4a121;border-radi
 h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 .subtitle{margin-top:10px;font-size:1.3em;font-weight:bold;color:#d4a121}
 
-#countdownContainer {
-    background: #1a3d1a;
-    border: 2px dashed #d4a121;
+/* NOVO: Estilo para o botão de regras */
+.rules-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #2d5016;
+    border: 2px solid #d4a121;
+    color: #fff;
+    font-weight: bold;
     border-radius: 10px;
-    padding: 15px;
+    cursor: pointer;
     margin-bottom: 20px;
+    font-size: 1.1em;
     text-align: center;
+    transition: background 0.3s;
 }
-.timer-header { font-family: 'Anton'; font-size: 1.2em; color: #fff; margin-bottom: 5px; display: block; }
-#timer { font-family: 'Anton'; font-size: 1.8em; color: #d4a121; }
+.rules-btn:hover {
+    background: #3d6b1f;
+}
 
 .info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px}
 .info-card{background:#102810;border:2px solid #d4a121;border-radius:12px;padding:20px;text-align:center}
@@ -52,7 +60,7 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 .empty-state{text-align:center;opacity:.7;padding:30px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);justify-content:center;align-items:center;z-index:1000}
 .modal.active{display:flex}
-.modal-content{background:#102810;border:2px solid #d4a121;border-radius:15px;padding:30px;width:90%;max-width:500px}
+.modal-content{background:#102810;border:2px solid #d4a121;border-radius:15px;padding:30px;width:90%;max-width:500px;max-height:90vh;overflow-y:auto}
 .modal-content h2{color:#d4a121;margin-bottom:20px}
 .form-group{margin-bottom:15px}
 .form-group label{color:#d4a121;font-weight:bold;display:block;margin-bottom:5px}
@@ -178,6 +186,34 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 .aviso-datas strong {
     color: #d4a121;
 }
+
+/* NOVO: Estilo para o conteúdo do modal de regras */
+.rules-content {
+    line-height: 1.6;
+    font-size: 0.95em;
+}
+.rules-content h3 {
+    color: #d4a121;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+.rules-content ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+.rules-content li {
+    margin-bottom: 8px;
+}
+.rules-content p {
+    margin-bottom: 10px;
+}
+.rules-content .highlight {
+    color: #d4a121;
+    font-weight: bold;
+}
+
 @media(max-width:768px){
 .info-cards{grid-template-columns:1fr}
 .foto-item{flex-direction:column;align-items:flex-start}
@@ -199,13 +235,11 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 <header>
 <h1>🎲 LISTA DE PRESENÇA 🃏</h1>
 <h1>POKER DE QUINTA</h1>
-<div class="subtitle" id="dataEvento">📅 5ª Etapa - 28/05/2026</div>
+<div class="subtitle" id="dataEvento">📅 13ª Etapa - 10/12/2026</div>
 </header>
 
-<div id="countdownContainer">
-    <span class="timer-header" id="timerHeader">⏳ ABERTURA DAS INSCRIÇÕES EM</span>
-    <div id="timer">--d --h --m --s</div>
-</div>
+<!-- NOVO: Botão para abrir o modal de regras da última etapa -->
+<button class="rules-btn" id="btnRegrasUltimaEtapa">📜 REGRAS DA ÚLTIMA ETAPA</button>
 
 <div class="info-cards">
 <div class="info-card"><h2 id="confirmedCount">0</h2><span>✅ Confirmados</span></div>
@@ -213,7 +247,7 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 <div class="info-card"><h2 id="waitlistCount">0</h2><span>⏳ Lista de Espera</span></div>
 </div>
 
-<button class="add-btn" id="btnConfirmar" disabled>🔒 INSCRIÇÕES FECHADAS</button>
+<button class="add-btn" id="btnConfirmar">➕ CONFIRMAR PRESENÇA</button>
 <button class="cancel-btn-main" id="btnCancelarWhatsApp">❌ CANCELAR MINHA INSCRIÇÃO</button>
 <button class="add-btn export-btn" id="btnExportar">📊 EXPORTAR LISTA (CSV)</button>
 
@@ -277,10 +311,6 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 <label>📝 Nome do Convidado</label>
 <input id="guestName" placeholder="Digite o nome completo">
 </div>
-<div class="aviso-datas" id="avisoDatasModal">
-📅 <strong id="modalEtapaInfo">5ª Etapa: 28/05/2026</strong><br>
-🕐 Inscrições a partir de <strong id="modalAberturaInfo">22/06/2026 às 07:00</strong>
-</div>
 <div class="modal-buttons">
 <button class="modal-btn cancel" id="btnCancelar">Cancelar</button>
 <button class="modal-btn confirm" id="btnConfirmarModal">Confirmar</button>
@@ -309,8 +339,8 @@ Sua inscrição foi colocada automaticamente no <strong>último lugar da lista d
 <p style="margin: 15px 0; line-height: 1.6;">Esta é a página oficial de inscrição do torneio.</p>
 <p style="margin: 15px 0; line-height: 1.6;">
 <strong>📅 DATAS IMPORTANTES:</strong><br>
-• 🟢 Abertura das inscrições: <strong style="color:#4CAF50" id="welcomeAberturaInfo">22/06/2026 às 07:00</strong><br>
-• 🎯 <span id="welcomeEtapaInfo">5ª Etapa: 28/05/2026</span>
+• 🟢 Inscrições: <strong style="color:#4CAF50">Abertas</strong><br>
+• 🎯 <span id="welcomeEtapaInfo">13ª Etapa: 10/12/2026</span>
 </p>
 <p style="margin: 15px 0; line-height: 1.6; font-size:0.9em">
 <strong>📋 Regras:</strong><br>
@@ -370,6 +400,32 @@ Sua inscrição foi colocada automaticamente no <strong>último lugar da lista d
 </div>
 </div>
 
+<!-- NOVO: Modal Regras da Última Etapa -->
+<div class="modal" id="modalRegrasUltimaEtapa">
+<div class="modal-content" style="max-width: 700px;">
+<h2 style="text-align:center;">🏆 REGRAS DA ÚLTIMA ETAPA</h2>
+<div class="rules-content">
+    <h3>📌 13ª ETAPA DA TEMPORADA - ÚLTIMA ETAPA</h3>
+    <p>Ao final da 12ª etapa teremos a configuração final do ranking.</p>
+    <p>Os <span class="highlight">10 jogadores</span> que tiverem o <span class="highlight">maior número de pontuação</span> no fim da temporada terão o <span class="highlight">buy-in free</span> na última etapa, com os adicionais inclusos.</p>
+    
+    <h3>📋 LISTA OFICIAL DA ÚLTIMA ETAPA</h3>
+    <ul>
+        <li>A lista oficial é composta pelos <strong>10 primeiros colocados no ranking</strong>, que terão sua vaga garantida e buy-in gratuito.</li>
+        <li>As vagas restantes (até o limite de 20) serão preenchidas por <strong>membros do grupo</strong> que se inscreverem na lista de presença.</li>
+        <li><strong>Convidados</strong> só poderão participar caso a lista oficial não seja completada até as <strong>10:00h da quarta-feira</strong> que antecede a etapa.</li>
+        <li>Cada jogador membro poderá incluir <strong>apenas um convidado</strong> na lista de espera.</li>
+        <li>Desistências devem ser comunicadas com antecedência para que outro jogador da lista de espera possa assumir a vaga.</li>
+        <li>O não comparecimento sem aviso prévio (no-show) resultará em penalidade, conforme as regras gerais do regulamento.</li>
+    </ul>
+    <p style="font-size:0.9em; opacity:0.8; margin-top:20px;">* Estas informações foram extraídas do regulamento oficial disponível em <a href="http://pokerdequinta.github.io/regulamento" target="_blank" style="color:#d4a121;">pokerdequinta.github.io/regulamento</a>.</p>
+</div>
+<div class="modal-buttons">
+<button class="modal-btn confirm" id="btnFecharRegrasUltimaEtapa" style="width:100%;">Fechar</button>
+</div>
+</div>
+</div>
+
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
 import { getDatabase, ref, set, onValue, remove, push, get } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
@@ -387,32 +443,13 @@ const firebaseConfig = {
 const LIMITE_VAGAS = 20;
 const FOTO_PADRAO = 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y';
 
-// Função para calcular a segunda-feira que antecede a data da etapa
-function calcularSegundaAntecedente(dataEtapa) {
-    const data = new Date(dataEtapa);
-    // Ajusta para o dia da semana (0=Domingo, 1=Segunda...)
-    const diaSemana = data.getDay();
-    // Se for segunda (1), subtrai 7 dias para pegar a segunda anterior
-    // Se não for segunda, subtrai (diaSemana - 1) dias para voltar até a segunda
-    const diasAjuste = diaSemana === 1 ? 7 : (diaSemana - 1);
-    const segundaAnterior = new Date(data);
-    segundaAnterior.setDate(data.getDate() - diasAjuste);
-    // Ajusta para 7:00 da manhã
-    segundaAnterior.setHours(7, 0, 0, 0);
-    return segundaAnterior;
-}
-
-// Função para formatar data para exibição
-function formatarDataParaExibicao(data) {
-    return data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) + 
-           ' às ' + data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-}
-
-// Função para calcular a data de abertura com base na etapa atual
-function calcularDataAbertura(etapa) {
-    const etapaData = new Date(etapa.data + 'T00:00:00');
-    return calcularSegundaAntecedente(etapaData);
-}
+// NOVO: Lista de jogadores elegíveis atualizada
+const JOGADORES_INICIAIS = [
+    "Sergio", "Gaspar", "Cleversson", "Robson", "Loreto", "Matheus", "Jean", 
+    "Neto", "Ricardo Matoso", "Van Van", "Maykon", "Guti", "Izidio", 
+    "Ricardo Linhares", "Jean Rebuy", "Solano", "Rafael", "Diego", "Buiu", 
+    "Gera", "Ricardo Amarante"
+];
 
 const ETAPAS = [
     { numero: 1, data: '2026-01-29', descricao: '1ª Etapa' },
@@ -430,18 +467,10 @@ const ETAPAS = [
     { numero: 13, data: '2026-12-10', descricao: 'ÚLTIMA ETAPA 🏆' }
 ];
 
-const JOGADORES_INICIAIS = [
-    "Amarildo", "Boy", "Buiu", "Caio", "Charles", "Cleversson", "Davi", "Denir", "Daniel", "Gera", "Diego", 
-    "Dos Anjos", "Eduardo", "Fernando", "Gregory", "Gaspar", "Guilherme", "Guti", "Kastelo", 
-    "Izidio", "Jean", "Jean Rebuy", "Junior", "Leo", "Loreto", "Lucas", "Matheus", "Matheus Cunha", "Maykon", 
-    "Marcelo", "Michel", "Neto", "Nil", "Peterson", "Rafael", "Rafael Rosa", "Ricardo Amarante", "Ricardo Linhares", 
-    "Ricardo Matoso", "Roberto", "Robson", "Sergio", "Solano", "Tigre", "Van Van", "Waltinho", "Wesley"
-];
-
 let config = {
-    etapa: 5,
-    dataEvento: '2026-05-28',
-    dataAbertura: null // Será calculado baseado na etapa
+    etapa: 13, // NOVO: Definido para a última etapa
+    dataEvento: '2026-12-10',
+    inscricoesAbertas: true // NOVO: Sempre aberto
 };
 
 let db;
@@ -450,8 +479,6 @@ let listaEspera = [];
 let jogadoresPenalizados = [];
 let modoAdmin = false;
 let jogadores = [];
-let inscricoesAtivas = false;
-let countdownInterval = null;
 
 const btnConfirmar = document.getElementById('btnConfirmar');
 const btnToggleInscricoes = document.getElementById('btnToggleInscricoes');
@@ -461,13 +488,9 @@ const btnGerenciarFotos = document.getElementById('btnGerenciarFotos');
 const btnGerenciarPenalidades = document.getElementById('btnGerenciarPenalidades');
 const btnSairAdmin = document.getElementById('btnSairAdmin');
 const dataEventoEl = document.getElementById('dataEvento');
-const timerHeader = document.getElementById('timerHeader');
-const timerDisplay = document.getElementById('timer');
-
-let DATA_ABERTURA_INSCRICOES = null;
 
 function getEtapaAtual() {
-    return ETAPAS.find(e => e.numero === config.etapa) || ETAPAS[4];
+    return ETAPAS.find(e => e.numero === config.etapa) || ETAPAS[12];
 }
 
 function formatarDataBR(dataString) {
@@ -483,74 +506,16 @@ function atualizarDatasNaInterface() {
     const dataFormatada = formatarDataBR(etapaAtual.data);
     dataEventoEl.textContent = `📅 ${etapaAtual.descricao} - ${dataFormatada}`;
     
-    // Calcular a data de abertura para esta etapa
-    DATA_ABERTURA_INSCRICOES = calcularDataAbertura(etapaAtual);
-    const aberturaFormatada = formatarDataParaExibicao(DATA_ABERTURA_INSCRICOES);
-    
-    // Atualizar informações no modal de confirmação
-    document.getElementById('modalEtapaInfo').textContent = `${etapaAtual.descricao}: ${dataFormatada}`;
-    document.getElementById('modalAberturaInfo').textContent = aberturaFormatada;
-    
     // Atualizar informações no modal de boas-vindas
-    document.getElementById('welcomeAberturaInfo').textContent = aberturaFormatada;
     document.getElementById('welcomeEtapaInfo').textContent = `${etapaAtual.descricao}: ${dataFormatada}`;
     
-    // Atualizar texto do botão
-    btnConfirmar.textContent = `🔒 INSCRIÇÕES FECHADAS - ABREM ${aberturaFormatada}`;
+    // NOVO: O botão de confirmar está sempre habilitado
+    btnConfirmar.disabled = false;
+    btnConfirmar.textContent = "➕ CONFIRMAR PRESENÇA";
 }
 
 function isJogadorPenalizado(nome) {
     return jogadoresPenalizados.some(p => p.nome === nome);
-}
-
-function iniciarContador() {
-    if (countdownInterval) clearInterval(countdownInterval);
-    
-    // Se DATA_ABERTURA_INSCRICOES ainda não foi definida, calcular
-    if (!DATA_ABERTURA_INSCRICOES) {
-        const etapaAtual = getEtapaAtual();
-        DATA_ABERTURA_INSCRICOES = calcularDataAbertura(etapaAtual);
-    }
-    
-    countdownInterval = setInterval(() => {
-        const agora = new Date().getTime();
-        const diff = DATA_ABERTURA_INSCRICOES.getTime() - agora;
-        
-        if (diff <= 0) {
-            if (!inscricoesAtivas) {
-                inscricoesAtivas = true;
-                timerHeader.innerHTML = "✅ INSCRIÇÕES ABERTAS!";
-                timerDisplay.innerHTML = "As inscrições estão liberadas!";
-                document.getElementById('countdownContainer').style.borderColor = "#4CAF50";
-                btnConfirmar.disabled = false;
-                btnConfirmar.textContent = "➕ CONFIRMAR PRESENÇA";
-                if (config.inscricoesAbertas !== true) {
-                    set(ref(db, 'config/inscricoesAbertas'), true);
-                    config.inscricoesAbertas = true;
-                }
-            }
-        } else {
-            if (inscricoesAtivas) {
-                inscricoesAtivas = false;
-                timerHeader.innerHTML = "⏳ ABERTURA DAS INSCRIÇÕES EM";
-                document.getElementById('countdownContainer').style.borderColor = "#d4a121";
-                btnConfirmar.disabled = true;
-                const aberturaFormatada = formatarDataParaExibicao(DATA_ABERTURA_INSCRICOES);
-                btnConfirmar.textContent = `🔒 INSCRIÇÕES FECHADAS - ABREM ${aberturaFormatada}`;
-                if (config.inscricoesAbertas !== false) {
-                    set(ref(db, 'config/inscricoesAbertas'), false);
-                    config.inscricoesAbertas = false;
-                }
-            }
-            
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff % (86400000)) / (3600000));
-            const minutes = Math.floor((diff % 3600000) / 60000);
-            const seconds = Math.floor((diff % 60000) / 1000);
-            
-            timerDisplay.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-        }
-    }, 1000);
 }
 
 async function carregarFotosJogadores() {
@@ -631,11 +596,11 @@ async function carregarConfig() {
             const savedConfig = snapshot.val();
             config = { ...savedConfig };
         }
-        // Calcular data de abertura baseada na etapa atual
-        const etapaAtual = getEtapaAtual();
-        DATA_ABERTURA_INSCRICOES = calcularDataAbertura(etapaAtual);
-        config.dataEvento = etapaAtual.data;
-        config.dataAbertura = DATA_ABERTURA_INSCRICOES.toISOString();
+        // NOVO: Força a etapa 13 e inscrições abertas
+        config.etapa = 13;
+        config.dataEvento = '2026-12-10';
+        config.inscricoesAbertas = true;
+        
         atualizarDatasNaInterface();
     } catch (e) {
         console.error('Erro ao carregar config:', e);
@@ -656,7 +621,6 @@ try {
     
     await carregarFotosJogadores();
     await carregarConfig();
-    iniciarContador();
     
     onValue(ref(db, 'confirmados'), (snapshot) => {
         confirmados = [];
@@ -682,16 +646,20 @@ try {
     console.error(e);
 }
 
+// NOVO: Evento para abrir o modal de regras
+document.getElementById('btnRegrasUltimaEtapa').onclick = () => {
+    document.getElementById('modalRegrasUltimaEtapa').classList.add('active');
+};
+
+document.getElementById('btnFecharRegrasUltimaEtapa').onclick = () => {
+    document.getElementById('modalRegrasUltimaEtapa').classList.remove('active');
+};
+
 // Eventos dos modais
 document.getElementById('btnEntendi').onclick = () => document.getElementById('modalBemVindo').classList.remove('active');
 window.addEventListener('load', () => document.getElementById('modalBemVindo').classList.add('active'));
 
 btnConfirmar.onclick = () => {
-    if (!inscricoesAtivas && !modoAdmin) {
-        const aberturaFormatada = formatarDataParaExibicao(DATA_ABERTURA_INSCRICOES);
-        alert(`📅 As inscrições abrirão ${aberturaFormatada}!`);
-        return;
-    }
     document.getElementById('modal').classList.add('active');
 };
 
@@ -708,12 +676,6 @@ document.getElementById('isGuest').onchange = e => {
 };
 
 document.getElementById('btnConfirmarModal').onclick = async () => {
-    if (!inscricoesAtivas && !modoAdmin) {
-        const aberturaFormatada = formatarDataParaExibicao(DATA_ABERTURA_INSCRICOES);
-        alert(`As inscrições estão fechadas! Abrem ${aberturaFormatada}.`);
-        return;
-    }
-    
     const nome = document.getElementById('playerName').value;
     if (!nome) return alert('Selecione seu nome!');
     
@@ -979,19 +941,9 @@ btnSairAdmin.onclick = () => {
     atualizar();
 };
 
-btnToggleInscricoes.onclick = async () => {
-    inscricoesAtivas = !inscricoesAtivas;
-    if (inscricoesAtivas) {
-        btnConfirmar.disabled = false;
-        btnConfirmar.textContent = "➕ CONFIRMAR PRESENÇA";
-        timerHeader.innerHTML = "✅ INSCRIÇÕES ABERTAS (Admin)";
-        timerDisplay.innerHTML = "Abertas manualmente pelo administrador";
-    } else {
-        btnConfirmar.disabled = true;
-        const aberturaFormatada = formatarDataParaExibicao(DATA_ABERTURA_INSCRICOES);
-        btnConfirmar.textContent = `🔒 INSCRIÇÕES FECHADAS - ABREM ${aberturaFormatada}`;
-        iniciarContador();
-    }
+btnToggleInscricoes.onclick = () => {
+    // NOVO: A funcionalidade de toggle foi simplificada, pois as inscrições estão sempre abertas
+    alert("As inscrições estão permanentemente abertas nesta versão.");
 };
 
 // Gerenciar Fotos
@@ -1061,39 +1013,23 @@ async function selecionarEtapa(numero) {
         await set(ref(db, 'confirmados'), null);
         await set(ref(db, 'listaEspera'), null);
         
-        // Calcular a data de abertura para esta etapa
-        const dataAbertura = calcularDataAbertura(etapa);
-        
         await set(ref(db, 'config'), {
             etapa: etapa.numero,
             dataEvento: etapa.data,
-            dataAbertura: dataAbertura.toISOString(),
-            inscricoesAbertas: false
+            inscricoesAbertas: true
         });
         
         config.etapa = etapa.numero;
         config.dataEvento = etapa.data;
-        config.dataAbertura = dataAbertura.toISOString();
-        config.inscricoesAbertas = false;
-        DATA_ABERTURA_INSCRICOES = dataAbertura;
+        config.inscricoesAbertas = true;
         
         document.getElementById('modalSelecionarEtapa').classList.remove('active');
         
-        // Atualizar a data no container principal
         const dataFormatada = formatarDataBR(etapa.data);
         dataEventoEl.textContent = `📅 ${etapa.descricao} - ${dataFormatada}`;
-        
-        // Atualizar também os modais
-        document.getElementById('modalEtapaInfo').textContent = `${etapa.descricao}: ${dataFormatada}`;
         document.getElementById('welcomeEtapaInfo').textContent = `${etapa.descricao}: ${dataFormatada}`;
         
-        // Atualizar a data de abertura nos modais
-        const aberturaFormatada = formatarDataParaExibicao(dataAbertura);
-        document.getElementById('modalAberturaInfo').textContent = aberturaFormatada;
-        document.getElementById('welcomeAberturaInfo').textContent = aberturaFormatada;
-        
         alert(`✅ Configurado para ${etapa.descricao}!`);
-        iniciarContador();
         
     } catch (e) {
         alert('Erro ao mudar de etapa: ' + e.message);
