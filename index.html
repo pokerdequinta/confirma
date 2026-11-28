@@ -15,7 +15,6 @@ header{text-align:center;background:#102810;border:2px solid #d4a121;border-radi
 h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 .subtitle{margin-top:10px;font-size:1.3em;font-weight:bold;color:#d4a121}
 
-/* NOVO: Estilo para o botão de regras */
 .rules-btn {
     display: block;
     width: 100%;
@@ -187,7 +186,6 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
     color: #d4a121;
 }
 
-/* NOVO: Estilo para o conteúdo do modal de regras */
 .rules-content {
     line-height: 1.6;
     font-size: 0.95em;
@@ -238,7 +236,6 @@ h1{font-family:'Anton';color:#d4a121;letter-spacing:3px}
 <div class="subtitle" id="dataEvento">📅 13ª Etapa - 10/12/2026</div>
 </header>
 
-<!-- NOVO: Botão para abrir o modal de regras da última etapa -->
 <button class="rules-btn" id="btnRegrasUltimaEtapa">📜 REGRAS DA ÚLTIMA ETAPA</button>
 
 <div class="info-cards">
@@ -400,25 +397,25 @@ Sua inscrição foi colocada automaticamente no <strong>último lugar da lista d
 </div>
 </div>
 
-<!-- NOVO: Modal Regras da Última Etapa -->
+<!-- Modal Regras da Última Etapa (ATUALIZADO) -->
 <div class="modal" id="modalRegrasUltimaEtapa">
 <div class="modal-content" style="max-width: 700px;">
 <h2 style="text-align:center;">🏆 REGRAS DA ÚLTIMA ETAPA</h2>
 <div class="rules-content">
-    <h3>📌 13ª ETAPA DA TEMPORADA - ÚLTIMA ETAPA</h3>
-    <p>Ao final da 12ª etapa teremos a configuração final do ranking.</p>
-    <p>Os <span class="highlight">10 jogadores</span> que tiverem o <span class="highlight">maior número de pontuação</span> no fim da temporada terão o <span class="highlight">buy-in free</span> na última etapa, com os adicionais inclusos.</p>
+    <h3>📋 LISTA DA ÚLTIMA ETAPA</h3>
+    <p>A lista da última etapa será preenchida automaticamente com os <strong>20 melhores do ano</strong>. Caso o jogador que tiver entre os 20 melhores colocados não puder participar, deve informar no grupo a sua ausência, para que a lista de espera seja preenchida.</p>
     
-    <h3>📋 LISTA OFICIAL DA ÚLTIMA ETAPA</h3>
-    <ul>
-        <li>A lista oficial é composta pelos <strong>10 primeiros colocados no ranking</strong>, que terão sua vaga garantida e buy-in gratuito.</li>
-        <li>As vagas restantes (até o limite de 20) serão preenchidas por <strong>membros do grupo</strong> que se inscreverem na lista de presença.</li>
-        <li><strong>Convidados</strong> só poderão participar caso a lista oficial não seja completada até as <strong>10:00h da quarta-feira</strong> que antecede a etapa.</li>
-        <li>Cada jogador membro poderá incluir <strong>apenas um convidado</strong> na lista de espera.</li>
-        <li>Desistências devem ser comunicadas com antecedência para que outro jogador da lista de espera possa assumir a vaga.</li>
-        <li>O não comparecimento sem aviso prévio (no-show) resultará em penalidade, conforme as regras gerais do regulamento.</li>
-    </ul>
-    <p style="font-size:0.9em; opacity:0.8; margin-top:20px;">* Estas informações foram extraídas do regulamento oficial disponível em <a href="http://pokerdequinta.github.io/regulamento" target="_blank" style="color:#d4a121;">pokerdequinta.github.io/regulamento</a>.</p>
+    <h3>⚠️ AUSÊNCIA NO G10</h3>
+    <p>Caso algum jogador do <strong>G10</strong> (os 10 melhores classificados) não possa comparecer à última etapa, ele deverá comunicar sua ausência ao grupo. Nessa situação, a vaga será ocupada pelo jogador com a pontuação subsequente no ranking. Se o jogador que assumiu a vaga já tiver confirmado sua presença na etapa final, ele <strong>não precisará realizar o buy-in no valor de R$100,00</strong>. Essa regra permite que a etapa final seja composta pelos melhores ranqueados dentro do G10.</p>
+    
+    <h3>✅ ELEGIBILIDADE</h3>
+    <p>Para ser elegível à participação da <strong>ÚLTIMA ETAPA</strong>, o jogador deverá ter comparecido no mínimo <strong>5 vezes</strong> durante a temporada. Caso não seja preenchida a lista final da última etapa, os jogadores que confirmaram a presença e são elegíveis jogarão a última etapa conforme a colocação do ranking.</p>
+    
+    <h3>🚫 BÔNUS</h3>
+    <p>Na última etapa <strong>não teremos</strong> o bônus de pontualidade, melhor mão, e nem o giro da roleta.</p>
+    
+    <h3>🪑 FORMAÇÃO DAS MESAS</h3>
+    <p>Caso não tenhamos os 20 elegíveis para a lista da última etapa, as mesas serão formadas pelos jogadores que confirmarem presença.</p>
 </div>
 <div class="modal-buttons">
 <button class="modal-btn confirm" id="btnFecharRegrasUltimaEtapa" style="width:100%;">Fechar</button>
@@ -443,7 +440,6 @@ const firebaseConfig = {
 const LIMITE_VAGAS = 20;
 const FOTO_PADRAO = 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y';
 
-// NOVO: Lista de jogadores elegíveis atualizada
 const JOGADORES_INICIAIS = [
     "Sergio", "Gaspar", "Cleversson", "Robson", "Loreto", "Matheus", "Jean", 
     "Neto", "Ricardo Matoso", "Van Van", "Maykon", "Guti", "Izidio", 
@@ -468,9 +464,9 @@ const ETAPAS = [
 ];
 
 let config = {
-    etapa: 13, // NOVO: Definido para a última etapa
+    etapa: 13,
     dataEvento: '2026-12-10',
-    inscricoesAbertas: true // NOVO: Sempre aberto
+    inscricoesAbertas: true
 };
 
 let db;
@@ -505,11 +501,7 @@ function atualizarDatasNaInterface() {
     const etapaAtual = getEtapaAtual();
     const dataFormatada = formatarDataBR(etapaAtual.data);
     dataEventoEl.textContent = `📅 ${etapaAtual.descricao} - ${dataFormatada}`;
-    
-    // Atualizar informações no modal de boas-vindas
     document.getElementById('welcomeEtapaInfo').textContent = `${etapaAtual.descricao}: ${dataFormatada}`;
-    
-    // NOVO: O botão de confirmar está sempre habilitado
     btnConfirmar.disabled = false;
     btnConfirmar.textContent = "➕ CONFIRMAR PRESENÇA";
 }
@@ -596,11 +588,9 @@ async function carregarConfig() {
             const savedConfig = snapshot.val();
             config = { ...savedConfig };
         }
-        // NOVO: Força a etapa 13 e inscrições abertas
         config.etapa = 13;
         config.dataEvento = '2026-12-10';
         config.inscricoesAbertas = true;
-        
         atualizarDatasNaInterface();
     } catch (e) {
         console.error('Erro ao carregar config:', e);
@@ -612,7 +602,6 @@ function getFotoJogador(nomeJogador) {
     return jogador ? jogador.foto : FOTO_PADRAO;
 }
 
-// Inicialização Firebase
 try {
     const app = initializeApp(firebaseConfig);
     db = getDatabase(app);
@@ -646,7 +635,6 @@ try {
     console.error(e);
 }
 
-// NOVO: Evento para abrir o modal de regras
 document.getElementById('btnRegrasUltimaEtapa').onclick = () => {
     document.getElementById('modalRegrasUltimaEtapa').classList.add('active');
 };
@@ -655,7 +643,6 @@ document.getElementById('btnFecharRegrasUltimaEtapa').onclick = () => {
     document.getElementById('modalRegrasUltimaEtapa').classList.remove('active');
 };
 
-// Eventos dos modais
 document.getElementById('btnEntendi').onclick = () => document.getElementById('modalBemVindo').classList.remove('active');
 window.addEventListener('load', () => document.getElementById('modalBemVindo').classList.add('active'));
 
@@ -902,7 +889,6 @@ window.promoverJogadorManual = async (id) => {
     }
 };
 
-// Modo Admin
 document.getElementById('btnModoAdmin').onclick = () => document.getElementById('modalAdmin').classList.add('active');
 document.getElementById('btnFecharAdmin').onclick = () => document.getElementById('modalAdmin').classList.remove('active');
 
@@ -942,11 +928,9 @@ btnSairAdmin.onclick = () => {
 };
 
 btnToggleInscricoes.onclick = () => {
-    // NOVO: A funcionalidade de toggle foi simplificada, pois as inscrições estão sempre abertas
     alert("As inscrições estão permanentemente abertas nesta versão.");
 };
 
-// Gerenciar Fotos
 btnGerenciarFotos.onclick = () => {
     const fotosList = document.getElementById('fotosList');
     fotosList.innerHTML = '';
@@ -982,7 +966,6 @@ document.getElementById('btnSalvarFotos').onclick = () => {
     salvarFotosJogadores();
 };
 
-// Selecionar Etapa
 btnSelecionarEtapa.onclick = () => {
     const selector = document.getElementById('etapaSelector');
     selector.innerHTML = '';
@@ -1042,7 +1025,6 @@ btnProximaEtapa.onclick = () => {
     selecionarEtapa(proximaEtapa.numero);
 };
 
-// Penalidades
 btnGerenciarPenalidades.onclick = () => {
     preencherSelectPenalidade();
     atualizarListaPenalizados();
@@ -1111,7 +1093,6 @@ window.removerPenalidade = async (id, nome) => {
     }
 };
 
-// Exportar CSV
 document.getElementById('btnExportar').onclick = () => {
     let csv = "Posição,Nome,Status,Data/Hora\n";
     
